@@ -1,0 +1,119 @@
+{% extends "ticketly/layout.html" %}
+{% load static %}
+
+{% block title %}
+    <title>{{ event.title }}</title>
+{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <div class="hero-body">
+        <div class="container">
+            <div class="columns is-variable is-8">
+                <!-- Left column for the image -->
+                <div class="column is-one-third">
+                    <figure class="image is-4by3">
+                        <img class="custom-rounded" src="{{ event.thumbnail.url }}" alt="error">
+                    </figure>
+                </div>
+                <!-- Right column for the event details -->
+                <div class="column">
+                    <div class="content">
+                        <div class="block">
+                            <p class="title" id="title">{{ event.title }}</p>
+                        </div>
+                        <div class="block">
+                            <p class="subtitle" id="description">{{ event.description }}</p>
+                        </div>
+                        <div class="block">
+                            <p class="subtitle" id="creator">by <a href="{% url 'get_user' event.creator.id %}">{{ event.creator.username }}</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Additional information section -->
+            <div class="columns is-variable is-8">
+                <div class="column is-full">
+                    <div class="box">
+                        <p class="subtitle" id="date">
+                            Date: <strong>{{ event.date }}</strong>
+                        </p>
+                        {% if event.event_type == 'physical' %}
+                            <p class="subtitle" id="location">
+                                Location: <strong>{{ event.location }}</strong>
+                            </p>
+                        {% else %}
+                            <p class="subtitle" id="online-platform">
+                                Online Event Platform: <strong>{{ event.online_platform }}</strong>
+                            </p>
+                        {% endif %}
+                        <p class="subtitle" id="ticket-price" data-price="{{ event.ticket_price }}">
+                            Ticket Price: <strong>${{ event.ticket_price }}</strong>
+                        </p>
+                        <p class="subtitle" id="ticket-quantity">
+                            Available Tickets: <strong>{{ event.ticket_quantity }}</strong>
+                        </p>
+
+                        {% if request.user.is_authenticated %}
+                        <hr>
+                        <!-- Ticket purchase form -->
+                        <form id="ticket-purchase-form" data-eventid="{{ event.id }}">
+                            {% csrf_token %}
+                            <div class="field is-grouped">
+                                <label class="label">Number of Tickets</label>
+                                <div class="control">
+                                    <input class="input" id="selected-tickets" type="number" name="selected-tickets" min="1" max="{{ event.ticket_quantity }}" step="1">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="control">
+                                    <p class="subtitle">
+                                        <strong>Total: $<span id="total-price"></span id="total-price"></strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="field" id="payment-method-container" style="display: none;">
+                                <label class="label">Select payment method</label>
+                                <div class="select">
+                                    <select id="payment-method-dropdown">
+                                        <option value="credit/debit card">Credit/Debit Card</option>
+                                        <option value="ticketly wallet">Ticketly Wallet</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field" id="card-number-container" style="display: none;">
+                                <label class="label">Card Number</label>
+                                <div class="control">
+                                    <input class="input" id="card-number" type="number" placeholder="Card Number" step="1">
+                                </div>
+                            </div>
+
+                            <div class="field" id="cvv-container" style="display: none;">
+                                <label class="label">CVV</label>
+                                <div class="control">
+                                    <input class="input" id="cvv" type="number" placeholder="CVV" step="1">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="control">
+                                    <button type="submit" class="button is-primary">Buy Tickets</button>
+                                </div>
+                            </div>
+
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'ticketly/event.js' %}"></script>
+{% endblock %}

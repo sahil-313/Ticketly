@@ -1,0 +1,117 @@
+{% extends "ticketly/layout.html" %}
+{% load static %}
+
+{% block title %}
+    <title>Create Event</title>
+{% endblock %}
+
+{% block body %}
+    <div class="hero">
+        <div class="hero-body">
+            <div class="container">
+                <h1 class="title">Create your event <i class="fa fa-star"></i></h1>
+                <form method="POST" action="{% url 'create_event' %}" enctype="multipart/form-data" id="create-event-form">
+                    {% csrf_token %}
+                    <div class="field mb-5">
+                      <label class="label">Title</label>
+                      <div class="control">
+                        <input class="input" id="title" name="title" type="text" placeholder="Enter title">
+                      </div>
+                    </div>
+
+                    <div class="field mb-5">
+                      <label class="label">Description</label>
+                      <div class="control">
+                        <textarea class="textarea" id="description" name="description" placeholder="Enter your description of the event"></textarea>
+                      </div>
+                    </div>
+
+                    <div class="field mb-5">
+                      <label class="label">Date</label>
+                      <div class="control">
+                        <input class="input" id="date" name="date" type="datetime-local">
+                      </div>
+                    </div>
+
+                    <div class="field mb-5">
+                      <label class="label">Event Type</label>
+                      <div class="control">
+                        <div class="select is-fullwidth">
+                          <select id="event-type" name="event-type">
+                            <option value="physical">Physical</option>
+                            <option value="online">Online</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="field mb-5" id="physical-location-field">
+                      <label class="label">Location</label>
+                      <div class="control">
+                        <input class="input" id="location" name="location" type="text" placeholder="Enter location">
+                      </div>
+                    </div>
+
+                    <div class="field mb-5" id="online-details-field" style="display: none;">
+                      <label class="label">Online Details</label>
+                      <div class="control">
+                        <div class="select mb-3">
+                          <select id="online-platform" name="online-platform">
+                            <option value="YouTube">YouTube</option>
+                            <option value="Twitch">Twitch</option>
+                            <option value="Zoom">Zoom</option>
+                            <option value="Google Meet">Google Meet</option>
+                            <option value="Microsoft Teams">Microsoft Teams</option>
+                            <option value="Webex">Webex</option>
+                          </select>
+                        </div>
+                        <input class="input" id="online-url" name="online-url" type="url" placeholder="Enter the event live-stream URL">
+                      </div>
+                    </div>
+
+                    <div class="field mb-5">
+                      <label class="label">Ticket Price</label>
+                      <div class="control">
+                        <input class="input" id="ticket-price" name="ticket-price" type="number" step="0.01" placeholder="Enter ticket price">
+                      </div>
+                    </div>
+
+                    <div class="field mb-5">
+                      <label class="label">Ticket Quantity</label>
+                      <div class="control">
+                        <input class="input" id="ticket-quantity" name="ticket-quantity" type="number" step="1" placeholder="Enter the total number of tickets available">
+                      </div>
+                    </div>
+
+                    <div class="field mb-5">
+                      <div class="file is-info has-name">
+                        <label class="file-label">
+                          <input class="file-input" id="thumbnail" name="thumbnail" type="file" accept="image/*">
+                          <span class="file-cta">
+                            <span class="file-icon">
+                              <i class="fas fa-upload"></i>
+                            </span>
+                            <span class="file-label">Upload event thumbnail</span>
+                          </span>
+                          <span class="file-name" id="thumbnail-name">No image chosen</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="field is-grouped mb-5">
+                      <div class="control">
+                        <input type="submit" class="button is-primary" value="Create">
+                      </div>
+                      <div class="control">
+                        <input type="reset" class="button is-danger" value="Reset">
+                      </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'ticketly/create_event.js' %}"></script>
+{% endblock %}

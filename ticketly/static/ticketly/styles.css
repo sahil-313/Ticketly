@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=SUSE:wght@100..800&display=swap');
+
+.login-page-bg {
+    background-image: url("/static/assets/login-page-bg.gif");
+    height: 100%;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.login-page-header {
+    background: linear-gradient(90deg, hsla(280, 84%, 41%, 1) 30%, hsla(60, 100%, 40%, 1) 98%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: "Montserrat", sans-serif;
+    -webkit-text-stroke: 1px black;
+}
+
+.signup-page-bg {
+    background-image: url("/static/assets/signup-page-bg.gif");
+    height: 100%;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.signup-page-header {
+    background: linear-gradient(90deg, hsla(45, 84%, 41%, 1) 15%, hsla(24, 69%, 41%, 1) 50%, hsla(0, 81%, 52%, 1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: "Montserrat", sans-serif;
+    -webkit-text-stroke: 1px black;
+}
+
+.toast {
+    visibility: hidden;
+    max-width: 250px;
+    color: white;
+    text-align: center;
+    border-radius: 5px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1000;
+    right: 20px;
+    top: 20px;
+    font-size: 17px;
+}
+
+.toast.show {
+    visibility: visible;
+    animation: fadeInOut 7s;
+}
+
+.toast.success {
+    background-color: #70e000;
+}
+
+.toast.error {
+    background-color: #ff0a54;
+}
+
+@keyframes fadeInOut {
+    0% {top: 0; opacity: 0;}
+    10% {top: 20px; opacity: 1;}
+    90% {top: 20px; opacity: 1;}
+    100% {top: 0; opacity: 0;}
+}
+
+.navbar-start form {
+    margin-left: 2rem;
+}
+
+.navbar-item input {
+    width: 20rem;
+    background-color: transparent;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    border-radius: 9999px;
+    color: white;
+}
+
+.navbar-item input:focus {
+    background-color: rgb(254 202 202 / 0.05);
+}
+
+.navbar-item button {
+    position: absolute;
+    right: 2rem;
+    top: 30%;
+}
+
+.navbar-burger img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border: 1px solid white;
+}
+
+#menu-profile-pic {
+    height: 100%;
+    width: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    border-radius: 9999px;
+}
+
+.event-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-description {
+    font-size: 1rem;
+}
+
+.card:hover {
+    transition: 0.5s ease;
+    transform: scale(1.1);
+}
+
+.custom-rounded {
+    border-radius: 10px;
+}
+
+.profile-header {
+    text-align: center;
+}
+
+.profile-picture {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.profile-header h1 {
+    margin-top: 10px;
+    font-size: 2.5rem;
+}
+
+.profile-header h2 {
+    margin-top: 20px;
+    font-size: 2rem;
+}
+
+.profile-header p {
+    font-size: 1rem;
+}
+
+.profile-header button {
+    margin-top: 10px;
+}
+
+.profile-editor {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    place-items: center;
+    flex-wrap: wrap;
+}
+
+.profile-editor .field {
+    text-align: center;
+}
+
+.profile-events {
+    margin-top: 20px;
+    justify-content: center;
+    place-items: center;
+}
+
+#search-form {
+    position: relative;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 300px;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 1000;
+}
+
+.search-results .search-result-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    color: black;
+}
+
+.search-results .search-result-item:hover {
+    background: #f4f4f4;
+}
+
+.carousel {
+    position: relative;
+    width: calc(100% - 40px);
+    height: 50vh;
+    overflow: hidden;
+    margin: 20px;
+    cursor: pointer;
+}
+
+.carousel-item {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-item.active {
+    display: block;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+}
+
+.carousel-item:hover .carousel-caption {
+    display: block;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1000;
+    border-radius: 50%;
+}
+
+.carousel-button.prev {
+    left: 10px;
+}
+
+.carousel-button.next {
+    right: 10px;
+}
+
+.carousel-button:hover {
+    background: rgba(0, 0, 0, 0.8);
+}

@@ -1,0 +1,86 @@
+{% extends "ticketly/layout.html" %}
+{% load static %}
+
+{% block title %}
+    <title>Sign Up</title>
+{% endblock %}
+
+{% block body %}
+    <div class="hero is-fullheight signup-page-bg">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-centered">
+                    <div class="column is-4">
+                        <div class="control has-text-centered m-4">
+                            <h4 class="title is-4 signup-page-header">
+                                Ticketly is your home of tickets.
+                                Create an account to get started 🌟
+                            </h4>
+                        </div>
+                        <form action="{% url 'signup' %}" id="signup-form" class="box" method="POST">
+                            {% csrf_token %}
+                            <div class="field">
+                                <label class="label">
+                                    Username
+                                </label>
+                                <div class="control has-icons-left">
+                                    <input type="text" name="username" id="username" class="input is-rounded" placeholder="Example: John">
+                                    <span class="icon is-small is-left">
+                                        <i class="fa fa-user"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label class="label">
+                                    Email
+                                </label>
+                                <div class="control has-icons-left">
+                                    <input type="email" name="email" id="email" class="input is-rounded" placeholder="name@mail.com">
+                                    <span class="icon is-small is-left">
+                                        <i class="fa fa-envelope"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label class="label">
+                                    Password
+                                </label>
+                                <div class="control has-icons-left">
+                                    <input type="password" name="password" id="password" class="input is-rounded" placeholder="Enter password">
+                                    <span class="icon is-small is-left">
+                                        <i class="fa fa-lock"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label class="label">
+                                    Confirm Password
+                                </label>
+                                <div class="control has-icons-left">
+                                    <input type="password" name="confirmation" id="confirmation" class="input is-rounded" placeholder="Re-enter password">
+                                    <span class="icon is-small is-left">
+                                        <i class="fa fa-check"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="field has-text-centered">
+                                <button class="button is-rounded is-light is-fullwidth">
+                                    Sign Up
+                                </button>
+                            </div>
+                            <div class="field has-text-centered">
+                                <h6 class="subtitle is-6">
+                                    Already have an account? <a href="{% url 'login' %}">Log In</a>
+                                </h6>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'ticketly/signup.js' %}"></script>
+{% endblock %}

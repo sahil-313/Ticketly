@@ -1,0 +1,145 @@
+{% extends "ticketly/layout.html" %}
+{% load static %}
+
+{% block title %}
+    <title>{{ user.username }}</title>
+{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <div class="hero-body">
+        <div class="container">
+            <div class="profile-header">
+                <img src="{{ user.profile_pic.url }}" alt="{{ user.username }}'s Profile Picture" class="profile-picture">
+                <h1>{{ user.username }}</h1>
+                <p>{{ user.email }}</p>
+                {% if request.user.is_authenticated and request.user == user %}
+                    <h2>Wallet balance: ${{ wallet.balance }}</h2>
+                    <button id="edit-profile-btn" class="button is-info">Edit Profile</button>
+                {% endif %}
+            </div>
+            <div id="profile-editor" class="profile-editor mt-5" style="display: none;">
+                <form id="edit-profile-form" method="POST" action="{% url 'get_user' user.id %}" enctype="multipart/form-data" id="edit-profile-form">
+                    {% csrf_token %}
+                    <div class="field">
+                        <label class="label" for="edit-username">Username</label>
+                        <input id="edit-username" class="input" name="new_username" type="text" placeholder="Username">
+                    </div>
+                    <div class="field">
+                        <div class="file is-primary has-name is-boxed">
+                            <label class="file-label">
+                                <input id="profile-pic-upload" class="file-input" name="new_profile_pic" type="file" accept="image/*">
+                                <span class="file-cta">
+                                    <span class="file-icon">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </span>
+                                    <span class="file-label">Upload profile picture</span>
+                                </span>
+                                <span id="profile-pic-name" class="file-name">No image chosen</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <div class="control">
+                          <input type="submit" class="button is-dark is-fullwidth" value="Update">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="profile-events">
+                {% if request.user == user %}
+                <div class="tabs is-toggle is-fullwidth">
+                    <ul>
+                      <li id="my-events-tab" class="is-active">
+                        <a>
+                          <span class="icon is-small"><i class="fa fa-star"></i></span>
+                          <span>My Events</span>
+                        </a>
+                      </li>
+                      <li id="my-tickets-tab">
+                        <a>
+                          <span class="icon is-small"><i class="fa fa-money-bill"></i></span>
+                          <span>My Tickets</span>
+                        </a>
+                      </li>
+                    </ul>
+                </div>
+                <div id="my-tickets" class="content-section is-hidden">
+                    <div class="columns is-multiline">
+                        {% for ticket in tickets %}
+                            <div class="column is-two-third">
+                                <a href="/media/{{ ticket.ticket_file }}" class="card-link">
+                                    <div class="card">
+                                        <div class="card-content">
+                                            <p class="title">{{ ticket.event.title }}</p>
+                                            <p class="subtitle">Purchased on: {{ ticket.purchase_date }}</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                <div id="my-events" class="content-section">
+                    <div class="columns is-multiline">
+                        {% for event in events %}
+                            <div class="column is-two-third">
+                                <a href="{% url 'event' event.id %}" class="card-link">
+                                    <div class="card">
+                                        <div class="card-image">
+                                            <figure class="image is-3by2">
+                                                <img src="{{ event.thumbnail.url }}" alt="Placeholder image">
+                                            </figure>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="media">
+                                                <div class="media-content">
+                                                    <p class="title is-4">{{ event.title }}</p>
+                                                    <time datetime="{{ event.date }}" class="subtitle is-6">
+                                                        <span>
+                                                            <i class="fa fa-clock"></i>
+                                                        </span>
+                                                        {{ event.date }}
+                                                    </time>
+                                                </div>
+                                            </div>
+                                            <div class="content">
+                                                {% if event.event_type == 'physical' %}
+                                                    <p class="subtitle">
+                                                        <span>
+                                                            <i class="fa fa-map-pin"></i>
+                                                        </span>
+                                                        {{ event.location }}
+                                                    </p>
+                                                {% else %}
+                                                    <p class="subtitle">
+                                                        <span>
+                                                            <i class="fa fa-globe"></i>
+                                                        </span>
+                                                        {{ event.online_platform }}
+                                                    </p>
+                                                {% endif %}
+                                                    <p class="subtitle">
+                                                        <span>
+                                                            <i class="fa fa-money-bill"></i>
+                                                        </span>
+                                                        ${{ event.ticket_price }}
+                                                    </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'ticketly/user.js' %}"></script>
+{% endblock %}
